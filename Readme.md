@@ -1,6 +1,6 @@
 # Hellman Time-Memory Trade-Off (TMTO) Simulation
 
-Python implementation and benchmark of Martin Hellman's 1980 cryptanalytic time-memory trade-off ($M = T = N^{2/3}$ at $m = t = l = N^{1/3}$) on reduced-keyspace DES, developed alongside **Project TACTICS** (Math Club, Centre for Innovation — IIT Madras).
+Python implementation and benchmark of Martin Hellman's 1980 cryptanalytic time-memory trade-off ($M = T = N^{2/3}$ at $m = t = l = N^{1/3}$) on reduced-keyspace DES.
 
 ## Overview
 
@@ -25,7 +25,7 @@ By default, `KEY_BYTES = 2` ($N = 2^{16}$), which completes precomputation and 1
 
 * **Deterministic Cipher & Parity Bits:** Uses `DES.MODE_ECB` and packs 7 key bits per byte into the upper bits (`conv_to_8`) so DES's ignored LSB parity bits do not introduce key collisions.
 * **Table-Specific Reduction Functions:** Each table $i$ uses a distinct bitmask reduction function $R_i$ (mapping 64-bit ciphertexts to key-sized bitstrings) cached via `@lru_cache`.
-* **Sorted Tables & Binary Search:** Stores `(endpoint, start_point)` pairs sorted by endpoint and queries them using $O(\log m)$ binary search (`bisect_left`), scanning adjacent matching endpoints to handle chain merges and false alarms—matching Hellman's original 1980 formulation.
+* **Sorted Tables & Binary Search:** Stores `(endpoint, start_point)` pairs sorted by endpoint and queries them using $O(\log m)$ binary search (`bisect_left`), scanning adjacent matching endpoints to handle chain merges and false alarms.
 
 ## Reference
 
